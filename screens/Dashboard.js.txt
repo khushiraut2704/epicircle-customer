@@ -1,0 +1,22 @@
+import React from 'react';
+import { View, Text, Button } from 'react-native';
+import { useAuth } from '../../../shared/context/AuthContext';
+
+export default function Dashboard({ navigation }) {
+  const { user, logout } = useAuth();
+
+  return (
+    <View style={{ padding: 20 }}>
+      <Text style={{ fontSize: 18, marginBottom: 10 }}>
+        Welcome, {user?.phone}
+      </Text>
+      <Button
+        title="Schedule Pickup"
+        onPress={() => navigation.navigate('SchedulePickup')}
+      />
+      <View style={{ marginTop: 20 }}>
+        <Button title="Logout" onPress={logout} />
+      </View>
+    </View>
+  );
+}

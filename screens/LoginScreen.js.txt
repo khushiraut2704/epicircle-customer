@@ -1,0 +1,23 @@
+import React, { useState } from 'react';
+import { View, Text, TextInput, Button } from 'react-native';
+
+export default function LoginScreen({ navigation }) {
+  const [phone, setPhone] = useState('');
+
+  return (
+    <View style={{ padding: 20 }}>
+      <Text>Enter Phone Number</Text>
+      <TextInput
+        placeholder="Phone Number"
+        value={phone}
+        onChangeText={setPhone}
+        keyboardType="phone-pad"
+        style={{ borderWidth: 1, padding: 10, marginVertical: 10 }}
+      />
+      <Button
+        title="Continue"
+        onPress={() => navigation.navigate('OTP', { phone })}
+      />
+    </View>
+  );
+}
